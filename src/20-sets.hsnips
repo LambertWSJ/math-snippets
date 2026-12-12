@@ -1,0 +1,119 @@
+# Sets and logic. Number sets (NN ZZ QQ RR CC FF) and membership in them
+# (inZ inR ...), the complement suffix (cpl) and \notin live in the core file.
+
+#@ domain sets
+#@ ex A<S>cup<S>B ==> A \cup B
+context math(context)
+snippet `@T@@W@cup` "union" A
+\cup
+endsnippet
+
+#@ ex A<S>cap<S>B ==> A \cap B
+context math(context)
+snippet `@T@@W@cap` "intersection" A
+\cap
+endsnippet
+
+#@ ex bcupi=1<T>n<T>A_i ==> \bigcup_{i=1}^{n} A_i
+context math(context)
+snippet `@T@@W@bcup` "big union with limits" A
+\bigcup_{${1:i=1}}^{${2:n}} $0
+endsnippet
+
+#@ ex bcapi=1<T>n<T>A_i ==> \bigcap_{i=1}^{n} A_i
+context math(context)
+snippet `@T@@W@bcap` "big intersection with limits" A
+\bigcap_{${1:i=1}}^{${2:n}} $0
+endsnippet
+
+#@ ex A<S>dcup<S>B ==> A \sqcup B
+context math(context)
+snippet `@T@@W@dcup` "disjoint union" A
+\sqcup
+endsnippet
+
+#@ ex A<S>sub<S>B ==> A \subseteq B
+context math(context)
+snippet `@T@@W@sub` "subset or equal" A
+\subseteq
+endsnippet
+
+#@ ex A<S>psub<S>B ==> A \subsetneq B
+context math(context)
+snippet `@T@@W@psub` "proper subset" A
+\subsetneq
+endsnippet
+
+#@ ex A<S>sps<S>B ==> A \supseteq B
+context math(context)
+snippet `@T@@W@sps` "superset or equal" A
+\supseteq
+endsnippet
+
+#@ ex A<S>psps<S>B ==> A \supsetneq B
+context math(context)
+snippet `@T@@W@psps` "proper superset" A
+\supsetneq
+endsnippet
+
+#@ ex emp ==> \emptyset
+context math(context)
+snippet `@T@@W@emp` "empty set" A
+\emptyset
+endsnippet
+
+#@ ex A<S>setm<S>B ==> A \setminus B
+context math(context)
+snippet `@T@@W@setm` "set difference" A
+\setminus
+endsnippet
+
+#@ ex setbx<T>x>0 ==> \{ x \mid x>0 \}
+context math(context)
+snippet `@T@@W@setb` "set builder" A
+\{ $1 \mid $2 \\}$0
+endsnippet
+
+#@ ex psetA ==> \mathcal{P}(A)
+context math(context)
+snippet `@T@@W@pset` "power set" A
+\mathcal{P}($1)$0
+endsnippet
+
+#@ ex aleph ==> \aleph_{0}
+#@ ex aleph1 ==> \aleph_{1}
+context math(context)
+snippet `@T@@W@aleph` "aleph with index" A
+\aleph_{${1:0}}$0
+endsnippet
+
+#@ ex AA<S>x<S>inR ==> \forall x \in \mathbb{R}
+#@ ex AA<S>x<S>inR<S>EE<S>y ==> \forall x \in \mathbb{R} \exists y
+context math(context)
+snippet `@T@@WD@AA` "for all" A
+\forall
+endsnippet
+
+#@ ex EE<S>y ==> \exists y
+context math(context)
+snippet `@T@@WD@EE` "there exists" A
+\exists
+endsnippet
+
+#@ ex p<S>AND<S>q ==> p \land q
+context math(context)
+snippet `@T@@W@AND` "logical and" A
+\land
+endsnippet
+
+#@ ex p<S>OR<S>q ==> p \lor q
+context math(context)
+snippet `@T@@W@OR` "logical or" A
+\lor
+endsnippet
+
+#@ ex NOT<S>p ==> \neg p
+context math(context)
+snippet `@T@@W@NOT` "logical not" A
+\neg
+endsnippet

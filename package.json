@@ -1,0 +1,21 @@
+{
+  "name": "math-snippets",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node scripts/build.mjs && node scripts/test.mjs && node scripts/lint.mjs && node scripts/bench.mjs 5 --check",
+    "bench": "node scripts/bench.mjs",
+    "cheatsheet": "node scripts/cheatsheet.mjs",
+    "dojo": "node scripts/dojo.mjs init"
+  },
+  "dependencies": {
+    "mathjax-full": "3.2.2"
+  },
+  "devDependencies": {
+    "vscode-oniguruma": "2",
+    "vscode-textmate": "9"
+  }
+}

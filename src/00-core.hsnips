@@ -1,0 +1,480 @@
+# Core snippets: Greek letters, fractions, scripts, delimiters, environments,
+# symbols, accents, number sets.
+#
+# Rules for every snippet in this repository:
+#   1. Every snippet is gated by math() -- nothing expands in prose or code.
+#   2. Word triggers carry a lookbehind guard so that a hand-typed \command
+#      never fires a snippet.
+#   3. Triggers never end in an opening bracket (editor auto-closing would
+#      turn the keystroke into a two-character change and block expansion).
+#   4. LaTeX "\\" is written "\\\\" and "\}" is written "\\}" in bodies,
+#      because VS Code snippet syntax consumes one level of backslash.
+#
+# "#@ ex <typed> ==> <result>" lines are executable examples. In <typed>,
+# <T> is Tab and <S> is a space. They feed both the test suite and the drills.
+
+global
+/*
+ * Math zone = the cursor token carries a math scope from VS Code's own
+ * grammars (reported by HyperScopes). LaTeX also marks \text{} content with
+ * meta.text.normal.tex, where snippets must stay quiet; the markdown-math
+ * grammar gives no such scope, so \text{} words are not protected in .md.
+ */
+function math(context) {
+    const s = context.scopes;
+    if (s.includes('meta.text.normal.tex')) return false;
+    const ok = s.some(x => x.startsWith('meta.math') || x.startsWith('markup.math'));
+    /* Read by environment snippets: a newline is allowed in a markdown $$ block and in LaTeX. */
+    if (ok) globalThis.__hsnipsDisplay = s.some(x => x.startsWith('markup.math.block') || x.startsWith('meta.math'));
+    return ok;
+}
+
+/*
+ * An environment with `rows` x `cols` cells, one tab stop per cell, row by row.
+ * Display math gets one row per line, indented with a tab; inline math stays on
+ * one line because a newline would end an inline $...$ in markdown.
+ */
+function envText(snip, name, rows, cols) {
+    let k = 1;
+    const lines = [];
+    for (let i = 0; i < rows; i++) {
+        const cells = [];
+        for (let j = 0; j < cols; j++) cells.push(snip.tabstop(k++));
+        lines.push(cells.join(' & '));
+    }
+    if (!globalThis.__hsnipsDisplay) return '\\begin{' + name + '} ' + lines.join(' \\\\ ') + ' \\end{' + name + '}';
+    const body = lines.map((l, i) => '\t' + l + (i < lines.length - 1 ? ' \\\\' : '')).join('\n');
+    return '\\begin{' + name + '}\n' + body + '\n\\end{' + name + '}';
+}
+
+const GREEK = {
+    a: 'alpha', b: 'beta', g: 'gamma', d: 'delta', e: 'varepsilon', z: 'zeta',
+    h: 'eta', t: 'theta', i: 'iota', k: 'kappa', l: 'lambda', m: 'mu', n: 'nu',
+    x: 'xi', p: 'pi', r: 'rho', s: 'sigma', u: 'tau', c: 'chi', f: 'phi',
+    y: 'psi', w: 'omega', ve: 'epsilon', vf: 'varphi',
+    G: 'Gamma', D: 'Delta', T: 'Theta', L: 'Lambda', X: 'Xi', P: 'Pi',
+    S: 'Sigma', F: 'Phi', Y: 'Psi', W: 'Omega'
+};
+endglobal
+
+# ---------------------------------------------------------------- Greek
+#@ domain core
+#@ ex ;a ==> \alpha
+#@ ex ;b ==> \beta
+#@ ex ;g ==> \gamma
+#@ ex ;d ==> \delta
+#@ ex ;e ==> \varepsilon
+#@ ex ;z ==> \zeta
+#@ ex ;h ==> \eta
+#@ ex ;t ==> \theta
+#@ ex ;i ==> \iota
+#@ ex ;k ==> \kappa
+#@ ex ;l ==> \lambda
+#@ ex ;m ==> \mu
+#@ ex ;n ==> \nu
+#@ ex ;x ==> \xi
+#@ ex ;p ==> \pi
+#@ ex ;r ==> \rho
+#@ ex ;s ==> \sigma
+#@ ex ;u ==> \tau
+#@ ex ;c ==> \chi
+#@ ex ;f ==> \phi
+#@ ex ;y ==> \psi
+#@ ex ;w ==> \omega
+#@ ex ;ve ==> \epsilon
+#@ ex ;vf ==> \varphi
+#@ ex ;G ==> \Gamma
+#@ ex ;D ==> \Delta
+#@ ex ;T ==> \Theta
+#@ ex ;L ==> \Lambda
+#@ ex ;X ==> \Xi
+#@ ex ;P ==> \Pi
+#@ ex ;S ==> \Sigma
+#@ ex ;F ==> \Phi
+#@ ex ;Y ==> \Psi
+#@ ex ;W ==> \Omega
+#@ ex ;l<S>;m ==> \lambda \mu
+context math(context)
+snippet `@T@;([abgdezhtiklmnxprsucfywGDTLXPSFYW]|ve|vf)` "Greek letter: ;key" A
+``rv = '\\' + GREEK[m[1]];``
+endsnippet
+
+# ---------------------------------------------------------------- fractions
+#@ ex //1<T>2 ==> \frac{1}{2}
+context math(context)
+snippet // "fraction" Ai
+\frac{$1}{$2}$0
+endsnippet
+
+#@ ex 3/4 ==> \frac{3}{4}
+#@ ex 2x/3 ==> \frac{2x}{3}
+#@ ex x_{12}/y ==> \frac{x_{12}}{y}
+#@ ex ;a^2/2 ==> \frac{\alpha^2}{2}
+context math(context)
+snippet `@T@@NS@(?<![A-Za-z0-9\\.])(\d+(?:\.\d+)?[A-Za-z]*|\\[A-Za-z]+|[A-Za-z]+)((?:[_^](?:\{[^{}]*\}|[A-Za-z0-9]))*)/` "atom/ becomes a fraction" A
+\frac{``rv = m[1] + m[2];``}{$1}$0
+endsnippet
+
+#@ ex (a+b)/c ==> \frac{a+b}{c}
+context math(context)
+snippet `@T@@NS@(?<![A-Za-z0-9\\.])\(((?:[^()]|\([^()]*\))*)\)/` "(group)/ becomes a fraction" A
+\frac{``rv = m[1];``}{$1}$0
+endsnippet
+
+# ---------------------------------------------------------------- scripts
+#@ ex x1 ==> x_1
+#@ ex A3 ==> A_3
+#@ ex 0x11b ==> 0x11b
+context math(context)
+snippet `@T@(?<![A-Za-z0-9\\_^])([A-Za-z])(\d)` "auto subscript: x1 -> x_1" A
+``rv = m[1] + '_' + m[2];``
+endsnippet
+
+#@ ex x12 ==> x_{12}
+#@ ex ;a12 ==> \alpha_{12}
+context math(context)
+snippet `@T@([A-Za-z]|\\[A-Za-z]+)_(\d)(\d)` "auto subscript: x_12 -> x_{12}" A
+``rv = m[1] + '_{' + m[2] + m[3] + '}';``
+endsnippet
+
+#@ ex ;a1 ==> \alpha_1
+#@ ex ;S0 ==> \Sigma_0
+context math(context)
+snippet `@T@(\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|chi|phi|varphi|psi|omega|ell|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega))(\d)` "auto subscript for Greek letters" A
+``rv = m[1] + '_' + m[2];``
+endsnippet
+
+#@ ex x__i ==> x_{i}
+context math(context)
+snippet __ "subscript braces" Ai
+_{$1}$0
+endsnippet
+
+#@ ex xtd2 ==> x^{2}
+context math(context)
+snippet `@T@td` "superscript braces" A
+^{$1}$0
+endsnippet
+
+#@ ex xsr ==> x^2
+context math(context)
+snippet `@T@sr` "square" A
+^2
+endsnippet
+
+#@ ex xcb ==> x^3
+context math(context)
+snippet `@T@cb` "cube" A
+^3
+endsnippet
+
+#@ ex Ainv ==> A^{-1}
+context math(context)
+snippet `@T@inv` "inverse" A
+^{-1}
+endsnippet
+
+#@ ex Acpl ==> A^{c}
+context math(context)
+snippet `@T@cpl` "complement" A
+^{c}
+endsnippet
+
+# ---------------------------------------------------------------- delimiters
+#@ ex lrpx ==> \left( x \right)
+context math(context)
+snippet `@T@@W@lrp` "left( right)" A
+\left( $1 \right)$0
+endsnippet
+
+#@ ex lrbx ==> \left[ x \right]
+context math(context)
+snippet `@T@@W@lrb` "left[ right]" A
+\left[ $1 \right]$0
+endsnippet
+
+#@ ex lrcx ==> \left\{ x \right\}
+context math(context)
+snippet `@T@@W@lrc` "left{ right}" A
+\left\{ $1 \right\\}$0
+endsnippet
+
+#@ ex lrvx ==> \left| x \right|
+context math(context)
+snippet `@T@@W@lrv` "left| right|" A
+\left| $1 \right|$0
+endsnippet
+
+#@ ex lrnx ==> \left\lVert x \right\rVert
+context math(context)
+snippet `@T@@W@lrn` "norm" A
+\left\lVert $1 \right\rVert$0
+endsnippet
+
+#@ ex lrax<T>y ==> \left\langle x, y \right\rangle
+context math(context)
+snippet `@T@@W@lra` "angle brackets: inner product" A
+\left\langle $1, $2 \right\rangle$0
+endsnippet
+
+# ---------------------------------------------------------------- environments
+#@ exi pmat1<T>0<T>0<T>1 ==> \begin{pmatrix} 1 & 0 \\ 0 & 1 \end{pmatrix}
+#@ exd pmat1<T>0<T>0<T>1 ==> \begin{pmatrix}<N><TAB>1 & 0 \\<N><TAB>0 & 1<N>\end{pmatrix}
+context math(context)
+snippet `@T@@WB@pmat` "pmatrix 2x2" A
+``rv = envText(snip, 'pmatrix', 2, 2);``$0
+endsnippet
+
+#@ exi bmat1<T>2<T>3<T>4 ==> \begin{bmatrix} 1 & 2 \\ 3 & 4 \end{bmatrix}
+#@ exd bmat1<T>2<T>3<T>4 ==> \begin{bmatrix}<N><TAB>1 & 2 \\<N><TAB>3 & 4<N>\end{bmatrix}
+context math(context)
+snippet `@T@@WB@bmat` "bmatrix 2x2" A
+``rv = envText(snip, 'bmatrix', 2, 2);``$0
+endsnippet
+
+#@ exi vmat1<T>2<T>3<T>4 ==> \begin{vmatrix} 1 & 2 \\ 3 & 4 \end{vmatrix}
+#@ exd vmat1<T>2<T>3<T>4 ==> \begin{vmatrix}<N><TAB>1 & 2 \\<N><TAB>3 & 4<N>\end{vmatrix}
+context math(context)
+snippet `@T@@WB@vmat` "vmatrix 2x2 (determinant)" A
+``rv = envText(snip, 'vmatrix', 2, 2);``$0
+endsnippet
+
+#@ exi pw1<T>x>0<T>0<T>otherwise ==> \begin{cases} 1 & x>0 \\ 0 & otherwise \end{cases}
+#@ exd pw1<T>x>0<T>0<T>otherwise ==> \begin{cases}<N><TAB>1 & x>0 \\<N><TAB>0 & otherwise<N>\end{cases}
+context math(context)
+snippet `@T@@W@pw` "piecewise: cases" A
+``rv = envText(snip, 'cases', 2, 2);``$0
+endsnippet
+
+#@ ex alix<T>y<T>z ==> \begin{aligned}<N><TAB>x &= y \\<N><TAB>&= z<N>\end{aligned}
+context math(context)
+snippet `@T@@WB@ali` "aligned block (display math only)" A
+\begin{aligned}
+	$1 &= $2 \\\\
+	&= $3
+\end{aligned}$0
+endsnippet
+
+#@ ex txif ==> \text{if}
+context math(context)
+snippet `@T@@W@tx` "text" A
+\text{$1}$0
+endsnippet
+
+# ---------------------------------------------------------------- relations and operators
+#@ ex a-><S>b ==> a\to b
+context math(context)
+snippet -> "to" Ai
+\to
+endsnippet
+
+#@ ex !> ==> \mapsto
+context math(context)
+snippet !> "maps to" Ai
+\mapsto
+endsnippet
+
+#@ ex => ==> \implies
+context math(context)
+snippet => "implies" Ai
+\implies
+endsnippet
+
+#@ ex iff ==> \iff
+context math(context)
+snippet `@T@@W@iff` "if and only if" A
+\iff
+endsnippet
+
+#@ ex != ==> \neq
+context math(context)
+snippet != "not equal" Ai
+\neq
+endsnippet
+
+#@ ex ~~ ==> \approx
+context math(context)
+snippet ~~ "approximately" Ai
+\approx
+endsnippet
+
+#@ ex === ==> \equiv
+context math(context)
+snippet === "equivalent / congruent" Ai
+\equiv
+endsnippet
+
+#@ ex ... ==> \dots
+context math(context)
+snippet ... "dots" Ai
+\dots
+endsnippet
+
+#@ ex 2xx<S>3 ==> 2\times 3
+context math(context)
+snippet `@T@xx` "times" A
+\times
+endsnippet
+
+#@ ex 2**<S>3 ==> 2\cdot 3
+context math(context)
+snippet ** "dot product / multiplication" Ai
+\cdot
+endsnippet
+
+#@ ex a+-<S>b ==> a\pm b
+context math(context)
+snippet +- "plus minus" Ai
+\pm
+endsnippet
+
+#@ ex a-+<S>b ==> a\mp b
+context math(context)
+snippet -+ "minus plus" Ai
+\mp
+endsnippet
+
+#@ ex ooo ==> \infty
+context math(context)
+snippet `@T@ooo` "infinity" A
+\infty
+endsnippet
+
+#@ ex sq2 ==> \sqrt{2}
+context math(context)
+snippet `@T@@W@sq` "square root" A
+\sqrt{$1}$0
+endsnippet
+
+# ---------------------------------------------------------------- accents (postfix)
+#@ ex xbar ==> \overline{x}
+#@ ex xvec ==> \vec{x}
+#@ ex xdot ==> \dot{x}
+#@ ex xddot ==> \ddot{x}
+#@ ex xtil ==> \tilde{x}
+context math(context)
+snippet `@T@@W@(?!cdot)([A-Za-z]|\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|chi|phi|varphi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega))(bar|vec|ddot|dot|til)` "postfix accent: xbar xvec xdot xtil" A
+``
+const ACCENT = { bar: 'overline', vec: 'vec', ddot: 'ddot', dot: 'dot', til: 'tilde' };
+rv = '\\' + ACCENT[m[2]] + '{' + m[1] + '}';
+``
+endsnippet
+
+#@ ex x^^ ==> \hat{x}
+#@ ex ;a^^ ==> \hat{\alpha}
+context math(context)
+snippet `@T@@W@([A-Za-z]|\\(?:alpha|beta|gamma|delta|epsilon|varepsilon|zeta|eta|theta|iota|kappa|lambda|mu|nu|xi|pi|rho|sigma|tau|chi|phi|varphi|psi|omega|Gamma|Delta|Theta|Lambda|Xi|Pi|Sigma|Phi|Psi|Omega))\^\^` "postfix hat: x^^" A
+\hat{``rv = m[1];``}$0
+endsnippet
+
+# ---------------------------------------------------------------- number sets
+#@ ex ZZ ==> \mathbb{Z}
+#@ ex RR ==> \mathbb{R}
+#@ ex NN ==> \mathbb{N}
+#@ ex QQ ==> \mathbb{Q}
+#@ ex CC ==> \mathbb{C}
+#@ ex FF ==> \mathbb{F}
+#@ ex 0x1FF ==> 0x1FF
+context math(context)
+snippet `@T@@WD@([NZQRCF])\1` "blackboard bold: NN ZZ QQ RR CC FF" A
+\mathbb{``rv = m[1];``}
+endsnippet
+
+#@ ex x<S>inZ ==> x \in \mathbb{Z}
+#@ ex x<S>inR ==> x \in \mathbb{R}
+context math(context)
+snippet `@T@@W@in([NZQRCF])` "membership in a number set: inZ inR ..." A
+\in \mathbb{``rv = m[1];``}
+endsnippet
+
+#@ ex x<S>notin<S>S ==> x \notin S
+context math(context)
+snippet `@T@@W@notin` "not an element of" A
+\notin
+endsnippet
+
+#@ ex bfx ==> \mathbf{x}
+context math(context)
+snippet `@T@(?<!\\(?:math|sym))bf([A-Za-z])` "bold letter: bfx" A
+\mathbf{``rv = m[1];``}
+endsnippet
+
+#@ ex calA ==> \mathcal{A}
+context math(context)
+snippet `@T@(?<!\\(?:mathbf|symbf))cal([A-Z])` "calligraphic capital: calA" A
+\mathcal{``rv = m[1];``}
+endsnippet
+
+# ---------------------------------------------------------------- shifts, styles, brackets
+
+#@ ex mrmGF ==> \mathrm{GF}
+context math(context)
+snippet `@T@@W@mrm` "upright text: \mathrm" A
+\mathrm{$1}$0
+endsnippet
+
+#@ ex msfEnc ==> \mathsf{Enc}
+context math(context)
+snippet `@T@@W@msf` "sans-serif: \mathsf (algorithm names)" A
+\mathsf{$1}$0
+endsnippet
+
+#@ ex mtt0x1b ==> \mathtt{0x1b}
+context math(context)
+snippet `@T@@W@mtt` "monospace: \mathtt (hex strings, code)" A
+\mathtt{$1}$0
+endsnippet
+
+#@ ex opnlcm ==> \operatorname{lcm}
+context math(context)
+snippet `@T@@W@opn` "operator name" A
+\operatorname{$1}$0
+endsnippet
+
+#@ ex nrt3<T>x ==> \sqrt[3]{x}
+context math(context)
+snippet `@T@@W@nrt` "n-th root" A
+\sqrt[${1:n}]{$2}$0
+endsnippet
+
+#@ ex ubrx+y<T>n ==> \underbrace{x+y}_{n}
+context math(context)
+snippet `@T@@W@ubr` "underbrace" A
+\underbrace{$1}_{$2}$0
+endsnippet
+
+#@ ex obrx+y<T>n ==> \overbrace{x+y}^{n}
+context math(context)
+snippet `@T@@W@obr` "overbrace" A
+\overbrace{$1}^{$2}$0
+endsnippet
+
+#@ ex qed ==> \blacksquare
+context math(context)
+snippet `@T@@W@qed` "end of proof" A
+\blacksquare
+endsnippet
+
+#@ ex x<S>leq<S>y ==> x \leq y
+context math(context)
+snippet `@T@@W@leq` "less than or equal" A
+\leq
+endsnippet
+
+#@ ex x<S>geq<S>y ==> x \geq y
+context math(context)
+snippet `@T@@W@geq` "greater than or equal" A
+\geq
+endsnippet
+
+#@ ex x<S>shl<S>3 ==> x \ll 3
+context math(context)
+snippet `@T@@W@shl` "much less than / shift left" A
+\ll
+endsnippet
+
+#@ ex x<S>shr<S>3 ==> x \gg 3
+context math(context)
+snippet `@T@@W@shr` "much greater than / shift right" A
+\gg
+endsnippet

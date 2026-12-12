@@ -1,0 +1,72 @@
+# Linear algebra. Sized matrices: pm2x3, bm3x3, vm2x2 = pmatrix, bmatrix,
+# vmatrix with that many rows x columns; Tab walks the cells row by row.
+
+#@ domain linear-algebra
+#@ exi pm2x2a<T>b<T>c<T>d ==> \begin{pmatrix} a & b \\ c & d \end{pmatrix}
+#@ exd pm2x2a<T>b<T>c<T>d ==> \begin{pmatrix}<N><TAB>a & b \\<N><TAB>c & d<N>\end{pmatrix}
+#@ exi bm2x3a<T>b<T>c<T>d<T>e<T>f ==> \begin{bmatrix} a & b & c \\ d & e & f \end{bmatrix}
+#@ exd bm2x3a<T>b<T>c<T>d<T>e<T>f ==> \begin{bmatrix}<N><TAB>a & b & c \\<N><TAB>d & e & f<N>\end{bmatrix}
+#@ exi vm1x1x ==> \begin{vmatrix} x \end{vmatrix}
+#@ exd vm1x1x ==> \begin{vmatrix}<N><TAB>x<N>\end{vmatrix}
+context math(context)
+snippet `@T@@W@([pbv])m(\d)x(\d)` "sized matrix: pm3x3 bm2x4 vm2x2" A
+``
+const kind = { p: 'pmatrix', b: 'bmatrix', v: 'vmatrix' }[m[1]];
+rv = envText(snip, kind, Number(m[2]), Number(m[3]));
+``$0
+endsnippet
+
+#@ exi cv3a<T>b<T>c ==> \begin{pmatrix} a \\ b \\ c \end{pmatrix}
+#@ exd cv3a<T>b<T>c ==> \begin{pmatrix}<N><TAB>a \\<N><TAB>b \\<N><TAB>c<N>\end{pmatrix}
+context math(context)
+snippet `@T@@W@cv(\d)` "column vector with n entries: cv3" A
+``
+rv = envText(snip, 'pmatrix', Number(m[1]), 1);
+``$0
+endsnippet
+
+#@ ex Atrsp ==> A^{\top}
+context math(context)
+snippet `@T@trsp` "transpose" A
+^{\top}
+endsnippet
+
+#@ ex trace ==> \operatorname{tr}
+#@ ex rank ==> \operatorname{rank}
+#@ ex span ==> \operatorname{span}
+#@ ex diag ==> \operatorname{diag}
+#@ ex img ==> \operatorname{im}
+#@ ex null ==> \operatorname{null}
+#@ ex proj ==> \operatorname{proj}
+context math(context)
+snippet `@T@@W@(trace|rank|span|diag|img|null|proj)` "linear algebra operator names" A
+``
+const NAME = { trace: 'tr', img: 'im' };
+rv = '\\operatorname{' + (NAME[m[1]] ?? m[1]) + '}';
+``
+endsnippet
+
+#@ ex A<S>otm<S>B ==> A \otimes B
+context math(context)
+snippet `@T@@W@otm` "tensor product" A
+\otimes
+endsnippet
+
+#@ ex V<S>opl<S>W ==> V \oplus W
+context math(context)
+snippet `@T@@W@opl` "direct sum" A
+\oplus
+endsnippet
+
+#@ ex u<S>perp<S>v ==> u \perp v
+context math(context)
+snippet `@T@@W@perp` "orthogonal" A
+\perp
+endsnippet
+
+#@ ex Rn ==> \mathbb{R}^{n}
+#@ ex Rm ==> \mathbb{R}^{m}
+context math(context)
+snippet `@T@@WD@R([nm])` "R^n or R^m" A
+\mathbb{R}^{``rv = m[1];``}
+endsnippet

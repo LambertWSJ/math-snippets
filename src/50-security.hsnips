@@ -1,0 +1,147 @@
+# Security: AES, SHA, ECDSA, TRNG. Hex constants (0x1b, 0xAA, 0x428a2f98) are
+# safe: letter triggers refuse to fire after a digit or a letter, and the
+# cube trigger also refuses to fire after a hex digit.
+
+#@ domain security
+#@ ex a<S>xor<S>b ==> a \oplus b
+context math(context)
+snippet `@T@@W@xor` "exclusive or" A
+\oplus
+endsnippet
+
+#@ ex bxori=0<T>n<T>x_i ==> \bigoplus_{i=0}^{n} x_i
+context math(context)
+snippet `@T@@W@bxor` "big xor with limits" A
+\bigoplus_{${1:i=1}}^{${2:n}} $0
+endsnippet
+
+#@ ex a<S>band<S>b ==> a \mathbin{\&} b
+context math(context)
+snippet `@T@@W@band` "bitwise and" A
+\mathbin{\&}
+endsnippet
+
+#@ ex a<S>bor<S>b ==> a \mathbin{|} b
+context math(context)
+snippet `@T@@W@bor` "bitwise or" A
+\mathbin{|}
+endsnippet
+
+#@ ex x<S>rotl<S>7 ==> x \lll 7
+context math(context)
+snippet `@T@@W@rotl` "rotate left" A
+\lll
+endsnippet
+
+#@ ex x<S>rotr<S>7 ==> x \ggg 7
+context math(context)
+snippet `@T@@W@rotr` "rotate right" A
+\ggg
+endsnippet
+
+#@ ex a<S>bplus<S>b ==> a \boxplus b
+context math(context)
+snippet `@T@@W@bplus` "addition modulo 2^w" A
+\boxplus
+endsnippet
+
+#@ ex a<S>cat<S>b ==> a \mathbin{\Vert} b
+context math(context)
+snippet `@T@@W@cat` "concatenation" A
+\mathbin{\Vert}
+endsnippet
+
+#@ ex GF ==> \mathrm{GF}\left( 2^8 \right)
+#@ ex GFp ==> \mathrm{GF}\left( p \right)
+context math(context)
+snippet `@T@@WD@GF` "Galois field GF( )" A
+\mathrm{GF}\left( ${1:2^8} \right)$0
+endsnippet
+
+#@ ex SHA ==> \mathrm{SHA}\text{-}256
+#@ ex SHA3 ==> \mathrm{SHA}\text{-}3
+context math(context)
+snippet `@T@@WD@SHA` "SHA-n" A
+\mathrm{SHA}\text{-}${1:256}$0
+endsnippet
+
+#@ ex AES192 ==> \mathrm{AES}\text{-}192
+context math(context)
+snippet `@T@@WD@AES` "AES-n" A
+\mathrm{AES}\text{-}${1:128}$0
+endsnippet
+
+#@ ex ECDSA ==> \mathrm{ECDSA}
+#@ ex HMAC ==> \mathrm{HMAC}
+#@ ex TRNG ==> \mathrm{TRNG}
+context math(context)
+snippet `@T@@WD@(ECDSA|ECDH|HMAC|HKDF|RSA|CSPRNG|DRBG|TRNG|PRNG)` "acronym in upright type" A
+\mathrm{``rv = m[1];``}
+endsnippet
+
+#@ ex ROTR2<T>x ==> \mathrm{ROTR}^{2}\left( x \right)
+context math(context)
+snippet `@T@@WD@(ROTR|ROTL|SHR)` "SHA rotate and shift functions" A
+\mathrm{``rv = m[1];``}^{${1:n}}\left( $2 \right)$0
+endsnippet
+
+#@ ex Ch<T><T><T> ==> \mathrm{Ch}\left( x, y, z \right)
+context math(context)
+snippet `@T@@WD@Ch` "SHA choose" A
+\mathrm{Ch}\left( ${1:x}, ${2:y}, ${3:z} \right)$0
+endsnippet
+
+#@ ex Maj<T><T><T> ==> \mathrm{Maj}\left( x, y, z \right)
+context math(context)
+snippet `@T@@WD@Maj` "SHA majority" A
+\mathrm{Maj}\left( ${1:x}, ${2:y}, ${3:z} \right)$0
+endsnippet
+
+#@ ex Sboxx ==> \mathrm{Sbox}\left( x \right)
+context math(context)
+snippet `@T@@WD@Sbox` "AES S-box" A
+\mathrm{Sbox}\left( $1 \right)$0
+endsnippet
+
+#@ ex bits ==> \{0, 1\}^{n}
+#@ ex bits* ==> \{0, 1\}^{*}
+context math(context)
+snippet `@T@@W@bits` "bit strings {0,1}^n" A
+\{0, 1\\}^{${1:n}}$0
+endsnippet
+
+#@ ex Efp ==> E\left( \mathbb{F}_{p} \right)
+context math(context)
+snippet `@T@@WD@Efp` "elliptic curve over F_p" A
+E\left( \mathbb{F}_{${1:p}} \right)$0
+endsnippet
+
+#@ ex ecurve ==> y^2 = x^3 + ax + b
+context math(context)
+snippet `@T@@W@ecurve` "short Weierstrass equation" A
+y^2 = x^3 + ${1:a}x + ${2:b}$0
+endsnippet
+
+#@ ex Hmin ==> H_{\infty}
+context math(context)
+snippet `@T@@WD@Hmin` "min-entropy" A
+H_{\infty}$0
+endsnippet
+
+#@ ex neglx ==> \mathrm{negl}\left( x \right)
+context math(context)
+snippet `@T@@W@negl` "negligible function" A
+\mathrm{negl}\left( ${1:\lambda} \right)$0
+endsnippet
+
+#@ ex Adv ==> \mathrm{Adv}
+context math(context)
+snippet `@T@@WD@Adv` "adversary advantage" A
+\mathrm{Adv}
+endsnippet
+
+#@ ex x<S>samp<S>S ==> x \xleftarrow{\$} S
+context math(context)
+snippet `@T@@W@samp` "sample uniformly at random" A
+\xleftarrow{\\\$}
+endsnippet

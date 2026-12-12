@@ -1,0 +1,34 @@
+\frac{a}{b} + \sqrt{x^2 + y^2} = \sum_{i=1}^{n} x_i
+\int_0^1 f(x)\,dx = \lim_{n \to \infty} \frac{1}{n} \sum_{k=1}^{n} f\left(\frac{k}{n}\right)
+\begin{pmatrix} a & b \\ c & d \end{pmatrix}\begin{pmatrix} x \\ y \end{pmatrix}
+\begin{bmatrix} 1 & 0 \\ 0 & 1 \end{bmatrix} \quad \begin{vmatrix} a & b \\ c & d \end{vmatrix}
+\begin{aligned} x &= y + 1 \\ &= z \end{aligned}
+\begin{cases} x & x \ge 0 \\ -x & x < 0 \end{cases}
+\begin{equation} E = mc^2 \end{equation}
+\begin{align} a &= b \\ c &= d \end{align}
+\mathbb{R}^n \to \mathbb{C}, \quad f: \mathbb{Z} \to \mathbb{Q}
+\mathcal{N}(0, 1), \quad \mathcal{O}(n \log n), \quad \mathcal{P}(S)
+\mathbf{x} = (x_1, \ldots, x_n), \quad \mathrm{GF}(2^8), \quad \mathsf{Enc}_k(m)
+\operatorname{Var}(X) = \mathbb{E}[X^2] - \mathbb{E}[X]^2
+\Pr[A \mid B] = \frac{\Pr[A \cap B]}{\Pr[B]}
+\hat{\theta} = \arg\max_{\theta} L(\theta), \quad \bar{x}, \tilde{y}, \vec{v}, \dot{x}
+\forall x \in A \; \exists y \in B : x \subseteq y
+A \cup B \setminus C \supseteq \emptyset, \quad |A| \le \aleph_0
+a \equiv b \pmod{n}, \quad a \bmod n, \quad \gcd(a, b) = 1, \quad p \mid n
+\left\lfloor \frac{n}{2} \right\rfloor + \left\lceil \frac{n}{2} \right\rceil = n
+\left( \frac{a}{p} \right) \equiv a^{(p-1)/2} \pmod{p}
+\sin^2 x + \cos^2 x = 1, \quad \tan\theta = \frac{\sin\theta}{\cos\theta}
+\log_2 n, \quad \ln x, \quad \exp(-x), \quad \max_i x_i, \quad \min\{a, b\}
+\nabla f = \left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right)
+\oint_C \mathbf{F} \cdot d\mathbf{r} = \iint_S (\nabla \times \mathbf{F}) \cdot d\mathbf{S}
+e^{i\pi} + 1 = 0, \quad \alpha_1 + \beta_2 = \gamma, \quad \Delta x \approx \delta
+\lambda = \mu \rho, \quad \rho < 1, \quad L = \lambda W, \quad \mathrm{M}/\mathrm{M}/1
+X \sim \mathrm{Bin}(n, p), \quad X_n \xrightarrow{d} X, \quad X \perp\!\!\!\perp Y
+\mathcal{L}\{f(t)\} = F(s), \quad \mathcal{F}\{f\} = \hat{f}, \quad \Re z, \Im z
+x \oplus y, \quad x \ll 3, \quad x \gg 3, \quad x \lll 7, \quad a \boxplus b, \quad a \Vert b
+\{0, 1\}^n, \quad \{ x \mid x > 0 \}, \quad \neg p \land q \lor r
+\underbrace{x + y}_{n}, \quad \overbrace{a + b}^{m}, \quad \sqrt[3]{x}, \quad \binom{n}{k}
+\overline{AB}, \quad \underline{x}, \quad \widehat{xy}, \quad \lVert x \rVert, \quad \langle x, y \rangle
+\text{such that } x > 0 \text{ and integers since } n \text{ is limit of sums}
+\mathrm{SHA}\text{-}256, \quad \mathrm{AES}\text{-}128, \quad \mathrm{ECDSA}, \quad \mathrm{HMAC}
+f'(x) = g''(x), \quad y' + y = 0, \quad n!, \quad (n-1)!, \quad x^{-1}, \quad A^{\top}

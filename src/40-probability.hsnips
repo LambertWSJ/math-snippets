@@ -1,0 +1,137 @@
+# Probability and statistics. Expectation is EX because EE is "exists" (sets).
+# Distribution names are capitalised words with their usual parameters as
+# placeholders: type over a placeholder, or press Tab to keep it.
+
+#@ domain probability
+#@ ex PrA<S>mid<S>B ==> \Pr\left[ A \mid B \right]
+context math(context)
+snippet `@T@@W@Pr` "probability \Pr[ ]" A
+\Pr\left[ $1 \right]$0
+endsnippet
+
+#@ ex EXX ==> \mathbb{E}\left[ X \right]
+context math(context)
+snippet `@T@@W@EX` "expectation E[ ]" A
+\mathbb{E}\left[ $1 \right]$0
+endsnippet
+
+#@ ex VarX ==> \operatorname{Var}\left[ X \right]
+context math(context)
+snippet `@T@@W@Var` "variance" A
+\operatorname{Var}\left[ $1 \right]$0
+endsnippet
+
+#@ ex CovX<T>Y ==> \operatorname{Cov}\left[ X, Y \right]
+context math(context)
+snippet `@T@@W@Cov` "covariance" A
+\operatorname{Cov}\left[ $1, $2 \right]$0
+endsnippet
+
+#@ ex PP ==> \mathbb{P}
+context math(context)
+snippet `@T@@WD@PP` "probability measure P" A
+\mathbb{P}
+endsnippet
+
+#@ ex X<S>sim<S>Y ==> X \sim Y
+context math(context)
+snippet `@T@@W@sim` "distributed as" A
+\sim
+endsnippet
+
+#@ ex A<S>mid<S>B ==> A \mid B
+context math(context)
+snippet `@T@@W@mid` "such that / given" A
+\mid
+endsnippet
+
+#@ ex X_i<S>iid ==> X_i \overset{\text{i.i.d.}}{\sim}
+context math(context)
+snippet `@T@@W@iid` "independent and identically distributed" A
+\overset{\text{i.i.d.}}{\sim}
+endsnippet
+
+#@ ex A<S>indep<S>B ==> A \perp\!\!\!\perp B
+context math(context)
+snippet `@T@@W@indep` "independent" A
+\perp\!\!\!\perp
+endsnippet
+
+#@ ex indicA ==> \mathbb{1}_{A}
+context math(context)
+snippet `@T@@W@indic` "indicator function" A
+\mathbb{1}_{$1}$0
+endsnippet
+
+#@ ex Norm<T><T> ==> \mathcal{N}\left( \mu, \sigma^2 \right)
+#@ ex Norm0<T>1 ==> \mathcal{N}\left( 0, 1 \right)
+context math(context)
+snippet `@T@@W@Norm` "normal distribution" A
+\mathcal{N}\left( ${1:\mu}, ${2:\sigma^2} \right)$0
+endsnippet
+
+#@ ex Unif0<T>1 ==> \mathrm{Unif}\left( 0, 1 \right)
+context math(context)
+snippet `@T@@W@Unif` "uniform distribution" A
+\mathrm{Unif}\left( ${1:a}, ${2:b} \right)$0
+endsnippet
+
+#@ ex Bern<T> ==> \mathrm{Bern}\left( p \right)
+context math(context)
+snippet `@T@@W@Bern` "Bernoulli distribution" A
+\mathrm{Bern}\left( ${1:p} \right)$0
+endsnippet
+
+#@ ex Binom<T><T> ==> \mathrm{Bin}\left( n, p \right)
+context math(context)
+snippet `@T@@W@Binom` "binomial distribution" A
+\mathrm{Bin}\left( ${1:n}, ${2:p} \right)$0
+endsnippet
+
+#@ ex Pois;l ==> \mathrm{Pois}\left( \lambda \right)
+context math(context)
+snippet `@T@@W@Pois` "Poisson distribution" A
+\mathrm{Pois}\left( ${1:\lambda} \right)$0
+endsnippet
+
+#@ ex Geom<T> ==> \mathrm{Geom}\left( p \right)
+context math(context)
+snippet `@T@@W@Geom` "geometric distribution" A
+\mathrm{Geom}\left( ${1:p} \right)$0
+endsnippet
+
+#@ ex Expo<T> ==> \mathrm{Exp}\left( \lambda \right)
+context math(context)
+snippet `@T@@W@Expo` "exponential distribution" A
+\mathrm{Exp}\left( ${1:\lambda} \right)$0
+endsnippet
+
+#@ ex X_n<S>cvd<S>X ==> X_n \xrightarrow{d} X
+context math(context)
+snippet `@T@@W@cvd` "converges in distribution" A
+\xrightarrow{d}
+endsnippet
+
+#@ ex X_n<S>cvp<S>X ==> X_n \xrightarrow{p} X
+context math(context)
+snippet `@T@@W@cvp` "converges in probability" A
+\xrightarrow{p}
+endsnippet
+
+#@ ex X_n<S>cvas<S>X ==> X_n \xrightarrow{\text{a.s.}} X
+context math(context)
+snippet `@T@@W@cvas` "converges almost surely" A
+\xrightarrow{\text{a.s.}}
+endsnippet
+
+#@ ex argmax;t ==> \operatorname*{arg\,max}_{\theta}
+context math(context)
+snippet `@T@@W@argmax` "argmax with subscript" A
+\operatorname*{arg\,max}_{${1:\theta}} $0
+endsnippet
+
+#@ ex argmin;t ==> \operatorname*{arg\,min}_{\theta}
+context math(context)
+snippet `@T@@W@argmin` "argmin with subscript" A
+\operatorname*{arg\,min}_{${1:\theta}} $0
+endsnippet

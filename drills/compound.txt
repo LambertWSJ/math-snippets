@@ -1,0 +1,82 @@
+## core
+Quadratic formula :: x=//-b+-<S>sqbsr-4ac<T><T>2a ==> x=\frac{-b\pm \sqrt{b^2-4ac}}{2a}
+Greek letters and automatic subscripts :: ;a1+;b2=;g ==> \alpha_1+\beta_2=\gamma
+Capital Greek letters and subscripts :: ;S0(x)=;D<S>x__i ==> \Sigma_0(x)=\Delta x_{i}
+2x2 matrix :: A=pmata11<T>a12<T>a21<T>a22 ==> A=\begin{pmatrix}<N><TAB>a_{11} & a_{12} \\<N><TAB>a_{21} & a_{22}<N>\end{pmatrix}
+Absolute value and piecewise function :: lrvx<T>=pwx<T>x<S>geq<S>0<T>-x<T>x<<S>0 ==> \left| x \right|=\begin{cases}<N><TAB>x & x \geq 0 \\<N><TAB>-x & x< 0<N>\end{cases}
+Cauchy-Schwarz inequality :: lrax<T>y<T><S>leq<S>lrnx<T><S>lrny ==> \left\langle x, y \right\rangle \leq \left\lVert x \right\rVert \left\lVert y \right\rVert
+Function and mapping :: f:ZZ-><S>RR,<S>x!><S>xsr ==> f:\mathbb{Z}\to \mathbb{R}, x\mapsto x^2
+Implication and membership :: x<S>inR<S>=><S>xsr<S>geq<S>0 ==> x \in \mathbb{R} \implies x^2 \geq 0
+Bold vector and matrix :: bfx=pmatx1<T>x2<T>x3<T>x4 ==> \mathbf{x}=\begin{pmatrix}<N><TAB>x_1 & x_2 \\<N><TAB>x_3 & x_4<N>\end{pmatrix}
+N-th root and underbrace :: nrt3<T>x<T>+ubrx+y<T>n ==> \sqrt[3]{x}+\underbrace{x+y}_{n}
+
+## calculus
+Definition of the derivative :: dvf<T>x<T>=limh<T>0<T>//f(x+h)-f(x)<T>h ==> \frac{d f}{d x}=\lim_{h \to 0} \frac{f(x+h)-f(x)}{h}
+Gaussian integral :: dint0<T>ooo<T>etd-xsr<T><T><T>=//sq;p<T><T>2 ==> \int_{0}^{\infty} e^{-x^2} \, dx=\frac{\sqrt{\pi}}{2}
+Taylor series of the exponential :: etdx<T>=sumn=0<T>ooo<T>//xtdn<T><T>n! ==> e^{x}=\sum_{n=0}^{\infty} \frac{x^{n}}{n!}
+Basel series :: sumk=1<T>n<T>//1<T>ksr ==> \sum_{k=1}^{n} \frac{1}{k^2}
+Gradient :: nab<S>f=lrppdvf<T>x<T>,<S>pdvf<T>y ==> \nabla f=\left( \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y} \right)
+Euler's identity :: etdi;p<T>+1=0 ==> e^{i\pi}+1=0
+Trigonometric identity :: sin^2<S>x+cos^2<S>x=1 ==> \sin^2 x+\cos^2 x=1
+Integral over the real line :: iinfee-xsr<T><T> ==> \int_{-\infty}^{\infty} e^{-x^2} \, dx
+
+## sets
+De Morgan's law :: lrpA<S>cup<S>B<T>cpl=Acpl<S>cap<S>Bcpl ==> \left( A \cup B \right)^{c}=A^{c} \cap B^{c}
+Quantifiers :: AA<S>;e>0<S>EE<S>;d>0 ==> \forall \varepsilon>0 \exists \delta>0
+Set-builder notation :: setbx<S>inZ<T>x>0 ==> \{ x \in \mathbb{Z} \mid x>0 \}
+Cardinality of the power set :: lrvpsetA<T><T>=2tdlrvA ==> \left| \mathcal{P}(A) \right|=2^{\left| A \right|}
+Big union :: bcupi=1<T>n<T>A_i<S>sub<S>B ==> \bigcup_{i=1}^{n} A_i \subseteq B
+Set difference and empty set :: A<S>setm<S>A=emp ==> A \setminus A=\emptyset
+Logical operators :: NOT<S>lrpp<S>AND<S>q ==> \neg \left( p \land q \right)
+
+## number-theory
+Fermat's little theorem :: atdp-1<T><S>===<S>1<S>modp ==> a^{p-1} \equiv 1 \pmod{p}
+Euler's theorem :: atd;vf(n)<T><S>===<S>1<S>modn ==> a^{\varphi(n)} \equiv 1 \pmod{n}
+Euler's criterion :: lega<T>p<T><S>===<S>atd(p-1)/2<T><S>modp ==> \left( \frac{a}{p} \right) \equiv a^{(p-1)/2} \pmod{p}
+Divisor sum function :: ;s(n)=dsum<T><T>d ==> \sigma(n)=\sum_{d \mid n} d
+Prime factorization :: n=p1td;a1<T><S>cdots<S>p_ktd;a_k ==> n=p_1^{\alpha_1} \cdots p_k^{\alpha_k}
+Floor and ceiling :: flr//n<T>2<T><T>+cil//n<T>2<T><T>=n ==> \left\lfloor \frac{n}{2} \right\rfloor+\left\lceil \frac{n}{2} \right\rceil=n
+Unit group of the integers mod m :: zunitm<T>=;vf(m) ==> (\mathbb{Z}/m\mathbb{Z})^{\times}=\varphi(m)
+
+## probability
+Conditional probability :: PrA<S>mid<S>B<T>=//PrA<S>cap<S>B<T><T>PrB ==> \Pr\left[ A \mid B \right]=\frac{\Pr\left[ A \cap B \right]}{\Pr\left[ B \right]}
+Variance formula :: VarX<T>=EXXsr<T>-EXX<T>sr ==> \operatorname{Var}\left[ X \right]=\mathbb{E}\left[ X^2 \right]-\mathbb{E}\left[ X \right]^2
+Normal distribution :: X<S>sim<S>Norm0<T>1 ==> X \sim \mathcal{N}\left( 0, 1 \right)
+Weak law of large numbers :: Xbar__n<T><S>cvp<S>EXX ==> \overline{X}_{n} \xrightarrow{p} \mathbb{E}\left[ X \right]
+Maximum likelihood estimation :: ;t^^=argmax;t<T>sum<T><T>log<S>f(x_i;;t) ==> \hat{\theta}=\operatorname*{arg\,max}_{\theta} \sum_{i=1}^{n} \log f(x_i;\theta)
+Poisson probability mass function :: PrX=k<T>=ee-;l<T><S>//;ltdk<T><T>k! ==> \Pr\left[ X=k \right]=e^{-\lambda} \frac{\lambda^{k}}{k!}
+Independent and identically distributed :: X_i<S>iid<S>Bern<T> ==> X_i \overset{\text{i.i.d.}}{\sim} \mathrm{Bern}\left( p \right)
+
+## security
+Finite field and irreducible polynomial :: GF<T>=FF__2<T>[x]/(m(x)) ==> \mathrm{GF}\left( 2^8 \right)=\mathbb{F}_{2}[x]/(m(x))
+XOR encryption :: c=m<S>xor<S>k ==> c=m \oplus k
+SHA choose function :: Ch<T><T><T><S>=lrpx<S>AND<S>y<T><S>xor<S>lrpNOT<S>x<S>AND<S>z ==> \mathrm{Ch}\left( x, y, z \right) =\left( x \land y \right) \oplus \left( \neg x \land z \right)
+SHA-256 Sigma0 :: ;S0(x)=ROTR2<T>x<T><S>xor<S>ROTR13<T>x ==> \Sigma_0(x)=\mathrm{ROTR}^{2}\left( x \right) \oplus \mathrm{ROTR}^{13}\left( x \right)
+ECDSA signature value s :: s=kinv(z+rd_A)<S>bmod<S>n ==> s=k^{-1}(z+rd_A) \bmod n
+Min-entropy :: Hmin(X)=-log_2<S>max_x<S>PrX=x ==> H_{\infty}(X)=-\log_2 \max_x \Pr\left[ X=x \right]
+Mapping of bit strings :: bits<T><S>-><S>bits256 ==> \{0, 1\}^{n} \to \{0, 1\}^{256}
+Rotation and shift :: x<S>rotl<S>7<S>xor<S>y<S>shr<S>3 ==> x \lll 7 \oplus y \gg 3
+
+## engineering
+Laplace transform :: Lapee-at<T><T>=//1<T>s+a ==> \mathcal{L}\left\{ e^{-at} \right\}=\frac{1}{s+a}
+Fourier transform :: X(jw)=iinfx(t)<S>ee-jw<S>t<T><T>t ==> X(j\omega)=\int_{-\infty}^{\infty} x(t) e^{-j\omega t} \, dt
+Euler's formula :: eej;t<T>=cos;t+j<S>sin;t ==> e^{j\theta}=\cos\theta+j \sin\theta
+Convolution :: y(t)=x(t)<S>conv<S>h(t) ==> y(t)=x(t) \ast h(t)
+Denominator of a second-order system :: X(s)=//1<T>ssr+;w0sr ==> X(s)=\frac{1}{s^2+\omega_0^2}
+
+## queueing
+Utilization :: ;r=;l/;m<T><1 ==> \rho=\frac{\lambda}{\mu}<1
+Mean number in an M/M/1 queue :: L=;r/1-;r ==> L=\frac{\rho}{1-\rho}
+Little's law :: L=;l<S>W ==> L=\lambda W
+Steady-state probability :: P_n=lrp1-;r<T><S>;rtdn ==> P_n=\left( 1-\rho \right) \rho^{n}
+Mean waiting time :: W=//1<T>;m-;l ==> W=\frac{1}{\mu-\lambda}
+Kendall notation :: mm1,<S>mg1,<S>kbufM<T>M<T>c<T>K ==> \mathrm{M}/\mathrm{M}/1, \mathrm{M}/\mathrm{G}/1, \mathrm{M}/\mathrm{M}/c/K
+
+## linear-algebra
+3x3 identity matrix :: I_3=pm3x31<T>0<T>0<T>0<T>1<T>0<T>0<T>0<T>1 ==> I_3=\begin{pmatrix}<N><TAB>1 & 0 & 0 \\<N><TAB>0 & 1 & 0 \\<N><TAB>0 & 0 & 1<N>\end{pmatrix}
+Characteristic polynomial :: det<S>lrpA-;l<S>I<T>=0 ==> \det \left( A-\lambda I \right)=0
+2-norm :: lrnx<T>_2=sqsum<T><T>x_isr ==> \left\lVert x \right\rVert_2=\sqrt{\sum_{i=1}^{n} x_i^2}
+Transpose of a product :: lrpAB<T>trsp=Btrsp<S>Atrsp ==> \left( AB \right)^{\top}=B^{\top} A^{\top}
+Eigenvector :: Abfv=;l<S>bfv ==> A\mathbf{v}=\lambda \mathbf{v}
+Rank-nullity theorem :: dim<S>ker<S>A+rank<S>A=n ==> \dim \ker A+\operatorname{rank} A=n
+Direct sum decomposition :: V=U<S>opl<S>W,<S>v<S>inRtdn<T> ==> V=U \oplus W, v \in \mathbb{R}^{n}

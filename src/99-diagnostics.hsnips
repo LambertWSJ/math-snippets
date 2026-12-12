@@ -1,0 +1,30 @@
+# Diagnostics. Both snippets are Tab-triggered and not gated by math(), so they
+# work anywhere in a markdown or LaTeX file and never fire by themselves.
+#
+#   hsping<Tab>   prints a line: HyperSnips loaded this snippet file.
+#   hsdiag<Tab>   prints the TextMate scopes HyperSnips receives at the cursor.
+#
+# Reading the result:
+#   hsping does nothing          -> HyperSnips did not load this folder (path setting, reload).
+#   hsping works, hsdiag does nothing -> HyperScopes gives HyperSnips no scopes (wrong extension host).
+#   hsdiag prints []             -> no grammar in the extension host that runs HyperScopes.
+#   hsdiag lists markup.math...  -> scopes are fine; the cursor is inside math.
+
+#@ domain diagnostics
+#@ noex Tab-triggered diagnostic; the output depends on the file
+snippet hsping "diagnostic: HyperSnips loaded these snippets" i
+hsnips ok: this snippet file was loaded
+endsnippet
+
+global
+function diag(context) {
+    globalThis.__hsnipsScopes = context.scopes;
+    return true;
+}
+endglobal
+
+#@ noex Tab-triggered diagnostic; the output depends on the file
+context diag(context)
+snippet hsdiag "diagnostic: scopes HyperSnips sees at the cursor" i
+``rv = JSON.stringify(globalThis.__hsnipsScopes);``
+endsnippet

@@ -1,0 +1,62 @@
+# Engineering mathematics: transforms, complex numbers, signals.
+
+#@ domain engineering
+#@ ex Lapf(t) ==> \mathcal{L}\left\{ f(t) \right\}
+context math(context)
+snippet `@T@@WD@Lap` "Laplace transform" A
+\mathcal{L}\left\{ $1 \right\\}$0
+endsnippet
+
+#@ ex iLapF(s) ==> \mathcal{L}^{-1}\left\{ F(s) \right\}
+context math(context)
+snippet `@T@@WD@iLap` "inverse Laplace transform" A
+\mathcal{L}^{-1}\left\{ $1 \right\\}$0
+endsnippet
+
+#@ ex Fouf(t) ==> \mathcal{F}\left\{ f(t) \right\}
+context math(context)
+snippet `@T@@WD@Fou` "Fourier transform" A
+\mathcal{F}\left\{ $1 \right\\}$0
+endsnippet
+
+#@ ex Ztrx[n] ==> \mathcal{Z}\left\{ x[n] \right\}
+context math(context)
+snippet `@T@@WD@Ztr` "Z transform" A
+\mathcal{Z}\left\{ $1 \right\\}$0
+endsnippet
+
+#@ ex f(t)<S>pair<S>F(s) ==> f(t) \longleftrightarrow F(s)
+context math(context)
+snippet `@T@@W@pair` "transform pair" A
+\longleftrightarrow
+endsnippet
+
+#@ ex jw ==> j\omega
+context math(context)
+snippet `@T@@W@jw` "j omega" A
+j\omega
+endsnippet
+
+#@ ex Re ==> \Re
+context math(context)
+snippet `@T@@WD@Re` "real part" A
+\Re
+endsnippet
+
+#@ ex Im ==> \Im
+context math(context)
+snippet `@T@@WD@Im` "imaginary part" A
+\Im
+endsnippet
+
+#@ ex f(t)<S>conv<S>g(t) ==> f(t) \ast g(t)
+context math(context)
+snippet `@T@@W@conv` "convolution" A
+\ast
+endsnippet
+
+#@ ex sgn ==> \operatorname{sgn}
+context math(context)
+snippet `@T@@W@sgn` "sign function" A
+\operatorname{sgn}
+endsnippet

@@ -1,0 +1,108 @@
+# Number theory: congruences, divisibility, floors, rings of residues, symbols,
+# sums and products over divisors and primes. Euler's totient is ;vf and the
+# Moebius / sigma / tau functions are ;m ;s ;u from the Greek set.
+
+#@ domain number-theory
+#@ ex a<S>===<S>b<S>modn ==> a \equiv b \pmod{n}
+context math(context)
+snippet `@T@@W@mod` "congruence modulus: \pmod{}" A
+\pmod{$1}$0
+endsnippet
+
+#@ ex a<S>bmod<S>n ==> a \bmod n
+context math(context)
+snippet `@T@@W@bmod` "binary mod operator" A
+\bmod
+endsnippet
+
+#@ ex lcm(a,b) ==> \operatorname{lcm}(a,b)
+context math(context)
+snippet `@T@@W@lcm` "least common multiple" A
+\operatorname{lcm}
+endsnippet
+
+#@ ex a<S>divs<S>b ==> a \mid b
+context math(context)
+snippet `@T@@W@divs` "divides" A
+\mid
+endsnippet
+
+#@ ex a<S>ndivs<S>b ==> a \nmid b
+context math(context)
+snippet `@T@@W@ndivs` "does not divide" A
+\nmid
+endsnippet
+
+#@ ex flrx ==> \left\lfloor x \right\rfloor
+context math(context)
+snippet `@T@@W@flr` "floor" A
+\left\lfloor $1 \right\rfloor$0
+endsnippet
+
+#@ ex cilx ==> \left\lceil x \right\rceil
+context math(context)
+snippet `@T@@W@cil` "ceiling" A
+\left\lceil $1 \right\rceil$0
+endsnippet
+
+#@ ex zmod ==> \mathbb{Z}/n\mathbb{Z}
+#@ ex zmodm ==> \mathbb{Z}/m\mathbb{Z}
+context math(context)
+snippet `@T@@W@zmod` "ring of residues Z/nZ" A
+\mathbb{Z}/${1:n}\mathbb{Z}$0
+endsnippet
+
+#@ ex zunit ==> (\mathbb{Z}/n\mathbb{Z})^{\times}
+context math(context)
+snippet `@T@@W@zunit` "unit group of Z/nZ" A
+(\mathbb{Z}/${1:n}\mathbb{Z})^{\times}$0
+endsnippet
+
+#@ ex lega<T>p ==> \left( \frac{a}{p} \right)
+context math(context)
+snippet `@T@@W@leg` "Legendre / Jacobi symbol" A
+\left( \frac{$1}{$2} \right)$0
+endsnippet
+
+#@ ex ord__n<T>(a) ==> \operatorname{ord}_{n}(a)
+context math(context)
+snippet `@T@@W@ord` "multiplicative order" A
+\operatorname{ord}
+endsnippet
+
+#@ ex dsum<T><T>f(d) ==> \sum_{d \mid n} f(d)
+context math(context)
+snippet `@T@@W@dsum` "sum over divisors" A
+\sum_{${1:d} \mid ${2:n}} $0
+endsnippet
+
+#@ ex dprod<T><T>f(d) ==> \prod_{d \mid n} f(d)
+context math(context)
+snippet `@T@@W@dprod` "product over divisors" A
+\prod_{${1:d} \mid ${2:n}} $0
+endsnippet
+
+#@ ex psum<T><T>1/p ==> \sum_{p \le x} \frac{1}{p}
+context math(context)
+snippet `@T@@W@psum` "sum over primes up to x" A
+\sum_{${1:p} \le ${2:x}} $0
+endsnippet
+
+#@ ex pprod<T>lrp1-1/p ==> \prod_{p} \left( 1-\frac{1}{p} \right)
+context math(context)
+snippet `@T@@W@pprod` "product over primes" A
+\prod_{${1:p}} $0
+endsnippet
+
+#@ ex binomn<T>k ==> \binom{n}{k}
+context math(context)
+snippet `@T@@W@binom` "binomial coefficient" A
+\binom{$1}{$2}$0
+endsnippet
+
+#@ ex cdots ==> \cdots
+#@ ex n=p1td;a1<T><S>cdots<S>p_ktd;a_k ==> n=p_1^{\alpha_1} \cdots p_k^{\alpha_k}
+context math(context)
+snippet `@T@@W@cdots` "centered dots" A
+\cdots
+endsnippet

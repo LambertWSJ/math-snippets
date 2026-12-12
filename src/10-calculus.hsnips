@@ -1,0 +1,90 @@
+# Calculus: operators, limits, sums, integrals, derivatives.
+# A command snippet leaves no trailing space: type a space (or "(" or "^")
+# next, exactly as you would after the LaTeX command itself.
+
+#@ domain calculus
+#@ ex sin<S>x ==> \sin x
+#@ ex cos^2 ==> \cos^2
+#@ ex sinh ==> \sinh
+#@ ex arctan ==> \arctan
+#@ ex ln(x) ==> \ln(x)
+#@ ex max ==> \max
+#@ ex gcd ==> \gcd
+context math(context)
+snippet `@T@@W@(arcsin|arccos|arctan|sin|cos|tan|cot|sec|csc|log|ln|exp|det|gcd|deg|dim|ker|max|min|sup)` "operator names" A
+``rv = '\\' + m[1];``
+endsnippet
+
+#@ ex limx<T>0 ==> \lim_{x \to 0}
+#@ ex lim<T><T> ==> \lim_{n \to \infty}
+context math(context)
+snippet `@T@@W@lim` "limit" A
+\lim_{${1:n} \to ${2:\infty}} $0
+endsnippet
+
+#@ ex sum<T>k ==> \sum_{i=1}^{k}
+#@ ex sumk=0<T>n ==> \sum_{k=0}^{n}
+context math(context)
+snippet `@T@@W@sum` "summation" A
+\sum_{${1:i=1}}^{${2:n}} $0
+endsnippet
+
+#@ ex prodk=1<T>n ==> \prod_{k=1}^{n}
+context math(context)
+snippet `@T@@W@prod` "product" A
+\prod_{${1:i=1}}^{${2:n}} $0
+endsnippet
+
+#@ ex intf(x) ==> \int f(x) \, dx
+context math(context)
+snippet `@T@@W@int` "indefinite integral" A
+\int $1 \, d${2:x}$0
+endsnippet
+
+#@ ex dint<T>b<T>f(x) ==> \int_{a}^{b} f(x) \, dx
+context math(context)
+snippet `@T@@W@dint` "definite integral" A
+\int_{${1:a}}^{${2:b}} $3 \, d${4:x}$0
+endsnippet
+
+#@ ex oint ==> \oint
+context math(context)
+snippet `@T@@W@oint` "contour integral" A
+\oint
+endsnippet
+
+#@ ex dvf<T>x ==> \frac{d f}{d x}
+context math(context)
+snippet `@T@@W@dv` "ordinary derivative" A
+\frac{d $1}{d $2}$0
+endsnippet
+
+#@ ex pdvf<T>x ==> \frac{\partial f}{\partial x}
+context math(context)
+snippet `@T@@W@pdv` "partial derivative" A
+\frac{\partial $1}{\partial $2}$0
+endsnippet
+
+#@ ex ptl ==> \partial
+context math(context)
+snippet `@T@@W@ptl` "partial symbol" A
+\partial
+endsnippet
+
+#@ ex nab ==> \nabla
+context math(context)
+snippet `@T@@W@nab` "nabla" A
+\nabla
+endsnippet
+
+#@ ex ee-xsr ==> e^{-x^2}
+context math(context)
+snippet `@T@@W@ee` "e to the power" A
+e^{$1}$0
+endsnippet
+
+#@ ex iinf ==> \int_{-\infty}^{\infty}  \, dx
+context math(context)
+snippet `@T@@W@iinf` "integral over the real line" A
+\int_{-\infty}^{\infty} $1 \, d${2:x}$0
+endsnippet

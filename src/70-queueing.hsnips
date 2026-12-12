@@ -1,0 +1,46 @@
+# Queueing theory: Kendall notation. Write "mm1", not "M/M/1": a letter
+# followed by "/" always becomes a fraction.
+
+#@ domain queueing
+#@ ex mm1 ==> \mathrm{M}/\mathrm{M}/1
+context math(context)
+snippet `@T@@W@mm1` "M/M/1 queue" A
+\mathrm{M}/\mathrm{M}/1
+endsnippet
+
+#@ ex mmc ==> \mathrm{M}/\mathrm{M}/c
+context math(context)
+snippet `@T@@W@mmc` "M/M/c queue" A
+\mathrm{M}/\mathrm{M}/c
+endsnippet
+
+#@ ex mg1 ==> \mathrm{M}/\mathrm{G}/1
+context math(context)
+snippet `@T@@W@mg1` "M/G/1 queue" A
+\mathrm{M}/\mathrm{G}/1
+endsnippet
+
+#@ ex md1 ==> \mathrm{M}/\mathrm{D}/1
+context math(context)
+snippet `@T@@W@md1` "M/D/1 queue" A
+\mathrm{M}/\mathrm{D}/1
+endsnippet
+
+#@ ex gg1 ==> \mathrm{G}/\mathrm{G}/1
+context math(context)
+snippet `@T@@W@gg1` "G/G/1 queue" A
+\mathrm{G}/\mathrm{G}/1
+endsnippet
+
+#@ ex kend ==> \mathrm{M}/\mathrm{M}/1
+#@ ex kendM<T>D<T>c ==> \mathrm{M}/\mathrm{D}/c
+context math(context)
+snippet `@T@@W@kend` "Kendall notation A/S/c with placeholders" A
+\mathrm{${1:M}}/\mathrm{${2:M}}/${3:1}$0
+endsnippet
+
+#@ ex kbufM<T>M<T>c<T>K ==> \mathrm{M}/\mathrm{M}/c/K
+context math(context)
+snippet `@T@@W@kbuf` "Kendall notation with a finite buffer A/S/c/K" A
+\mathrm{${1:M}}/\mathrm{${2:M}}/${3:1}/${4:K}$0
+endsnippet
